@@ -35,15 +35,15 @@ $$('form[data-subject]').forEach((f) => f.addEventListener('submit', async (e) =
   if (d._honey) return;
   b.disabled = true; say.textContent = 'Sending...';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/ismail@conticonnects.com', { method: 'POST', signal: AbortSignal.timeout(12000), headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...d, _subject: f.dataset.subject + ' from the website', _template: 'table', _cc: 'nabeel@conticonnects.com' }) });
+    const r = await fetch('https://formsubmit.co/ajax/info@conticonnects.com', { method: 'POST', signal: AbortSignal.timeout(12000), headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...d, _subject: f.dataset.subject + ' from the website', _template: 'table' }) });
     const j = await r.json();
     if (!r.ok || String(j.success) !== 'true') throw 0;
     f.reset(); say.textContent = 'Sent. Thank you, we will reply by email today.';
   } catch {
     delete d._honey;
-    location.href = 'mailto:ismail@conticonnects.com?cc=nabeel@conticonnects.com&subject=' + encodeURIComponent(f.dataset.subject) + '&body=' + encodeURIComponent(Object.entries(d).map(([k, v]) => k + ': ' + v).join('\n'));
-    say.textContent = 'We could not send the form, so your email app should open with it filled in. If it does not, write to ismail@conticonnects.com.';
+    location.href = 'mailto:info@conticonnects.com?subject=' + encodeURIComponent(f.dataset.subject) + '&body=' + encodeURIComponent(Object.entries(d).map(([k, v]) => k + ': ' + v).join('\n'));
+    say.textContent = 'We could not send the form, so your email app should open with it filled in. If it does not, write to info@conticonnects.com.';
   }
   b.disabled = false;
 }));
